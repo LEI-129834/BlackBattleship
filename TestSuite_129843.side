@@ -1,0 +1,192 @@
+{
+  "id": "b15705e7-ec9f-4f18-bd52-695d0c468789",
+  "version": "2.0",
+  "name": "TestSuite_129843",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "92278336-bfe0-4255-be5b-49af7b03bbdf",
+    "name": "UserStoryTest1",
+    "commands": [{
+      "id": "8f035e19-510b-4f4a-a9a9-2b83301d8793",
+      "comment": "Abrir o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "15d2b871-bfce-4090-80d2-ec2472147fc7",
+      "comment": "Mover para o play vr boat",
+      "command": "mouseUp",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2cb4e143-ca1a-4699-b107-0ec086a4b7aa",
+      "comment": "Entrar no play vs bot onde aparece o tabuleiro",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn > .front",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .front", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ffc7e12b-5a9d-45c2-aed5-3bc3a73485af",
+      "comment": "Parar a gravação",
+      "command": "mouseOut",
+      "target": "css=.w-100:nth-child(2) > .btn > .front",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .front", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "39f26181-642c-4079-b767-de763ce6d32e",
+      "comment": "Fechar o site",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "db2f3124-ec93-4c9d-a862-2e9371aa27e9",
+    "name": "UserStoryTest2",
+    "commands": [{
+      "id": "fb38ef01-721f-4e08-8f7e-899971608277",
+      "comment": "Abrir o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "f455633f-ad09-4f71-974c-33da17b263d6",
+      "comment": "Selecionar o modo de jogo online",
+      "command": "mouseOver",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d1c7d8d3-7e96-4366-86a7-653d7fded7d1",
+      "comment": "Entrar no modo de jogo e esperar começar",
+      "command": "click",
+      "target": "css=.w-100:nth-child(1) > .btn-lg > .front",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-lg > .front", "css:finder"],
+        ["xpath=//app-juicy-button/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "93a45908-380e-412d-a4d6-f3de17550b8a",
+    "name": "UserStoryTest3",
+    "commands": [{
+      "id": "12b94efc-7a43-449a-9947-62a5cab6c145",
+      "comment": "Abrir o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8b2ef593-812e-463c-937a-80c6d5c83199",
+      "comment": "Mover o mouse para uma opção de jogo",
+      "command": "mouseOver",
+      "target": "css=.w-100:nth-child(1) .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.w-100:nth-child(1) .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "72a92ac6-d345-4541-92c0-d2ff208ba6da",
+      "comment": "Selecionar a opção",
+      "command": "click",
+      "target": "css=.w-100:nth-child(1) .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(1) .flex-grow-1", "css:finder"],
+        ["xpath=//span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b9da16e3-3eff-47e3-b6a5-dc3227aaf08e",
+      "comment": "Definir o Nickname",
+      "command": "type",
+      "target": "css=.input-xl",
+      "targets": [
+        ["css=.input-xl", "css:finder"],
+        ["xpath=//input[@type='text']", "xpath:attributes"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-guest-registration-dialog/form/app-dialog-layout/div/section/div/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Peuga"
+    }, {
+      "id": "b549ef61-371a-4404-8af8-9c9c8cdf38dd",
+      "comment": "Aprovar o Nickname",
+      "command": "click",
+      "target": "css=.p-3 > .btn",
+      "targets": [
+        ["css=.p-3 > .btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-guest-registration-dialog/form/app-dialog-layout/div/footer/button", "xpath:idRelative"],
+        ["xpath=//footer/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Continue')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "f881f1f8-98d2-4332-92b2-e4f06472e44e",
+    "name": "UserStoryTest4",
+    "commands": [{
+      "id": "318ef07d-c7c4-48ab-aa3d-69cf4fd647dc",
+      "comment": "Abrir o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "54d3200c-6735-4de9-9144-97c62fc35c6c",
+      "comment": "Selecionar o mode de jogo",
+      "command": "mouseOver",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ffd1992f-e551-4e8a-b85d-1f0cc3e6b506",
+      "comment": "Selecionar a posição",
+      "command": "mouseOver",
+      "target": "css=.w-100:nth-child(2) > .btn > .edge",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .edge", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a3adc995-ed77-411f-8071-bc6f549902a8",
+      "comment": "Disparar o tiro simples",
+      "command": "click",
+      "target": "css=.hover",
+      "targets": [
+        ["css=.hover", "css:finder"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "ff2dc099-ae76-426e-828e-1adcd81ac639",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": [],
+  "plugins": []
+}
