@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","1807","testSetNickname()","","2026-11-29","passed","2026-11-29","","testsuite129843.tests.UserStory3Test","testsuite129843.tests.UserStory3Test","testSetNickname"
+"","4935","testPlayVsRobot()","","2026-11-29","passed","2026-11-29","","testsuite129843.tests.UserStory1Test","testsuite129843.tests.UserStory1Test","testPlayVsRobot"
+"","481","testPlayWithFriendOnline()","","2026-11-29","passed","2026-11-29","","testsuite129843.tests.UserStory2Test","testsuite129843.tests.UserStory2Test","testPlayWithFriendOnline"
+"","4620","testFireSingleShot()","","2026-11-29","passed","2026-11-29","","testsuite129843.tests.UserStory4Test","testsuite129843.tests.UserStory4Test","testFireSingleShot"
