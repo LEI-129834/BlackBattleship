@@ -5,13 +5,6 @@
 |Gonçalo Sobral     | 129850          |
 |Flavio Santos      | 129830          |
 
-| Alunos do Projeto | Número de aluno |
-|:-----------------:|:---------------:|
-|Rafael Silva       |  129834           |
-|Martim Correia     | 129843          |
-|Gonçalo Sobral     | 129850          |
-|Flavio Santos      | 129830          |
-
 ## Scrum Product Backlog — Battleship Online (PaperGames.io)
 
 ### Modos de Jogo e Matchmaking
@@ -49,3 +42,9 @@
  2. Jogar com um Amigo (link)
  3. Definir Nickname
  4. Disparar Míssil Simples
+
+### Rafael Silva (`129834`)
+ 1. Visualização do Tabuleiro e Frota
+ 2. Consultar os meus Torneios
+ 3. Alterar Definições
+ 4. Navegar no menu de Jogos
