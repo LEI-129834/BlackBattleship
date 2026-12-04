@@ -1,3 +1,5 @@
+package selenium129843;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -36,7 +38,7 @@ public class UserStory4 {
     private final By opponentBoardCell = By.cssSelector("app-battleship-board td, .hover");
 
     /**
-     * Construtor da Page Object Class UserStory4.
+     * Construtor da Page Object Class selenium129843.UserStory4.
      *
      * @param driver Instância ativa do Selenium WebDriver.
      */

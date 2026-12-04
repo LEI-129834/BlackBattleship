@@ -1,3 +1,5 @@
+package selenium129843;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -22,7 +24,7 @@ public class UserStory2 {
     private final By playOnlineButton = By.cssSelector(".w-100:nth-child(1) > .btn-lg > .front");
 
     /**
-     * Construtor da Page Object Class UserStory2.
+     * Construtor da Page Object Class selenium129843.UserStory2.
      *
      * @param driver Instância ativa do Selenium WebDriver.
      */

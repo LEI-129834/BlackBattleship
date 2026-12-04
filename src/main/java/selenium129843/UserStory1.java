@@ -1,3 +1,5 @@
+package selenium129843;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -22,7 +24,7 @@ public class UserStory1 {
     private final By playVsRobotButton = By.cssSelector(".w-100:nth-child(2) > .btn > .front");
 
     /**
-     * Construtor da Page Object Class UserStory1.
+     * Construtor da Page Object Class selenium129843.UserStory1.
      *
      * @param driver Instância ativa do Selenium WebDriver.
      */

@@ -1,3 +1,5 @@
+package selenium129843;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -29,7 +31,7 @@ public class UserStory3 {
     private final By confirmNicknameButton = By.cssSelector(".p-3 > .btn");
 
     /**
-     * Construtor da Page Object Class UserStory3.
+     * Construtor da Page Object Class selenium129843.UserStory3.
      *
      * @param driver Instância ativa do Selenium WebDriver.
      */
