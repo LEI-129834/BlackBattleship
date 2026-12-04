@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship;
+package selenium129834;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -12,14 +12,15 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * Page Object correspondente ao cenário {@code UserStoryTest9} do ficheiro {@code TestSuite_129834.side}.
+ * Page Object correspondente ao cenário {@code UserStoryTest10} do ficheiro {@code TestSuite_129834.side}.
  * <p>
- * Encapsula a abertura da página principal do jogo Battleship na plataforma PaperGames.io
- * e a interação com o botão "Play vs Robot", bem como métodos de verificação de estado.
+ * Encapsula a abertura da página principal do Battleship em PaperGames.io e a navegação
+ * para a secção "My tournaments", bem como os respetivos métodos de verificação de estado.
  */
-public class UserStory9 {
+public class UserStory10 {
 
     private static final String BASE_URL = "https://papergames.io/en/battleship";
+    private static final String MY_TOURNAMENTS_PATH = "/en/t/my-tournaments";
     private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(15);
     private static final Duration COOKIE_TIMEOUT = Duration.ofSeconds(3);
     private static final long USER_PACE_MS = 1200L;
@@ -27,8 +28,10 @@ public class UserStory9 {
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    private final By playVsRobotButton = By.xpath("//app-juicy-button[2]/button");
-    private final By modalOrGameContainer = By.cssSelector("mat-dialog-container, app-game, app-room, app-battleship-game");
+    private final By myTournamentsLink = By.cssSelector("a[href*='/en/t/my-tournaments']");
+    private final By battleshipActionButtons = By.cssSelector("app-juicy-button");
+    private final By myTournamentsHeading = By.xpath("//h1[contains(normalize-space(.), 'My tournaments')]");
+    private final By unauthenticatedNotice = By.xpath("//*[contains(normalize-space(.), 'You are not authenticated')]");
 
     private final List<By> cookieConsentLocators = List.of(
             By.cssSelector("button.fc-cta-consent"),
@@ -40,11 +43,11 @@ public class UserStory9 {
     );
 
     /**
-     * Constrói o Page Object para a User Story 9.
+     * Constrói o Page Object para a User Story 10.
      *
      * @param driver instância ativa do {@link WebDriver} utilizada para controlar o navegador
      */
-    public UserStory9(WebDriver driver) {
+    public UserStory10(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, DEFAULT_TIMEOUT);
     }
@@ -58,14 +61,13 @@ public class UserStory9 {
     public void openMainPage() {
         driver.get(BASE_URL);
         dismissCookieBannerIfPresent();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(playVsRobotButton));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(myTournamentsLink));
         pause(USER_PACE_MS);
     }
 
     /**
      * Fecha defensivamente banners de cookies ou consentimento caso surjam ao abrir a página.
-     * O método não é bloqueante: se nenhum banner estiver presente dentro de um curto intervalo,
-     * a execução prossegue normalmente sem lançar exceções.
+     * O método não é bloqueante e ignora a ausência do banner.
      */
     public void dismissCookieBannerIfPresent() {
         WebDriverWait shortWait = new WebDriverWait(driver, COOKIE_TIMEOUT);
@@ -90,50 +92,57 @@ public class UserStory9 {
     }
 
     /**
-     * Clica no botão "Play vs Robot" na página principal.
+     * Clica na ligação "My tournaments" do menu lateral de navegação.
      * <p>
-     * Passo registado no ficheiro {@code .side}: "Carreguei em Play vs Robot".
+     * Passo registado no ficheiro {@code .side}: "Clique em \"My Tournments\"".
+     * Aguarda pela transição da vista, quer seja o carregamento direto da página
+     * {@code /en/t/my-tournaments} (utilizador autenticado) quer seja o aviso de autenticação
+     * apresentado pela plataforma para utilizadores convidados.
      */
-    public void clickPlayVsRobot() {
-        WebElement button = wait.until(ExpectedConditions.elementToBeClickable(playVsRobotButton));
-        scrollIntoView(button);
-        button.click();
+    public void clickMyTournaments() {
+        WebElement link = wait.until(ExpectedConditions.elementToBeClickable(myTournamentsLink));
+        scrollIntoView(link);
+        link.click();
+        wait.until(d -> isMyTournamentsSectionLoaded());
         pause(USER_PACE_MS);
     }
 
     /**
-     * Verifica se o botão "Play vs Robot" está visível na página principal.
+     * Verifica se a ligação "My tournaments" está visível na navegação.
      *
-     * @return {@code true} se o botão estiver visível; {@code false} caso contrário
+     * @return {@code true} se a ligação estiver visível; {@code false} caso contrário
      */
-    public boolean isPlayVsRobotButtonVisible() {
+    public boolean isMyTournamentsLinkVisible() {
         try {
-            return wait.until(ExpectedConditions.visibilityOfElementLocated(playVsRobotButton)).isDisplayed();
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(myTournamentsLink)).isDisplayed();
         } catch (TimeoutException e) {
             return false;
         }
     }
 
     /**
-     * Verifica se o clique em "Play vs Robot" despoletou uma transição de estado,
-     * seja pela alteração do URL (entrada numa sala/jogo) ou pela abertura de um diálogo/modal
-     * (por exemplo, pedido de nickname para convidado ou janela de jogo).
+     * Verifica se o ecrã principal de jogo (lobby do Battleship com botões de iniciar partida)
+     * está atualmente visível.
      *
-     * @return {@code true} se o URL mudou relativamente à página inicial ou se surgiu um modal/conteúdo de jogo
+     * @return {@code true} se os botões principais do lobby do Battleship estiverem visíveis
      */
-    public boolean hasInitiatedPlayVsRobotFlow() {
-        try {
-            return wait.until(d -> {
-                String currentUrl = d.getCurrentUrl();
-                if (currentUrl != null && !currentUrl.equals(BASE_URL) && !currentUrl.equals(BASE_URL + "/")) {
-                    return true;
-                }
-                List<WebElement> elements = d.findElements(modalOrGameContainer);
-                return elements.stream().anyMatch(WebElement::isDisplayed);
-            });
-        } catch (TimeoutException e) {
-            return false;
-        }
+    public boolean isBattleshipLobbyVisible() {
+        return driver.findElements(battleshipActionButtons).stream().anyMatch(WebElement::isDisplayed);
+    }
+
+    /**
+     * Verifica se a secção "My tournaments" foi aberta com sucesso, aceitando tanto a página
+     * autenticada ({@code /en/t/my-tournaments} ou cabeçalho "My tournaments") como a vista de
+     * acesso restrito ("You are not authenticated") apresentada a utilizadores não autenticados.
+     *
+     * @return {@code true} se a navegação para a secção "My tournaments" tiver ocorrido
+     */
+    public boolean isMyTournamentsSectionLoaded() {
+        String currentUrl = driver.getCurrentUrl();
+        boolean urlMatches = currentUrl != null && currentUrl.contains(MY_TOURNAMENTS_PATH);
+        boolean headingVisible = driver.findElements(myTournamentsHeading).stream().anyMatch(WebElement::isDisplayed);
+        boolean authNoticeVisible = driver.findElements(unauthenticatedNotice).stream().anyMatch(WebElement::isDisplayed);
+        return urlMatches || headingVisible || authNoticeVisible;
     }
 
     /**
