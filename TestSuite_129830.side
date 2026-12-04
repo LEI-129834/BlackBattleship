@@ -1,0 +1,244 @@
+{
+  "id": "91955a53-a6cf-40d3-a3d9-a00a37406d65",
+  "version": "2.0",
+  "name": "TestSuite_129830",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "21f5c7ad-f35a-41b7-8529-b0c09e66d5e5",
+    "name": "UserStoryTest1",
+    "commands": [{
+      "id": "de4e3b8c-8a4e-4d78-958d-b2c797e025c9",
+      "comment": "Aceder à página inicial do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "4e69866d-9ab2-45ac-878f-0b28926d7331",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1440x900",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e37376e8-2f70-4149-8342-5bb70e1d9987",
+      "comment": "Cliquei no botão See all para expandir o ranking diário",
+      "command": "click",
+      "target": "linkText=See all",
+      "targets": [
+        ["linkText=See all", "linkText"],
+        ["css=.text-end > .btn", "css:finder"],
+        ["xpath=//a[contains(text(),'See all')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/t/G5UTcZDoq')]", "xpath:href"],
+        ["xpath=//div[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'See all')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a5790a59-c8d4-488f-a26d-0c7abc182598",
+      "comment": "Fechar janela battleship",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "b69f1c90-2e11-482c-ab73-100cf454b811",
+    "name": "UserStoryTest2",
+    "commands": [{
+      "id": "3cbae3e7-ea0e-460a-816c-fa600de7c3ff",
+      "comment": "Aceder à página inicial do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "dc9544cd-0882-42db-ba7e-e72de80d4550",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1440x900",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "452e8aaa-37a4-47ed-9766-5a4f43a2e467",
+      "comment": "Cliquei no Learn more ",
+      "command": "click",
+      "target": "linkText=Learn more",
+      "targets": [
+        ["linkText=Learn more", "linkText"],
+        ["css=.ms-1", "css:finder"],
+        ["xpath=//a[contains(text(),'Learn more')]", "xpath:link"],
+        ["xpath=(//a[contains(@href, '/en/blog/ranka')])[2]", "xpath:href"],
+        ["xpath=//p/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Learn more')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a7e4ac6b-112e-4ebb-ad9d-1a78ab6e3537",
+      "comment": "Fechar janela battleship",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "50126ce8-5779-4b1e-93ca-a3bcc48da83f",
+    "name": "UserStoryTest3",
+    "commands": [{
+      "id": "49de46e1-6eaa-4268-b016-c19352f8249c",
+      "comment": "Aceder à página inicial do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "ee85f68e-8d69-4c8b-a877-122444d78da3",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1440x900",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "ca0b2095-052c-4c1a-a412-2bdf321dd029",
+      "comment": "Clicar em Shop",
+      "command": "click",
+      "target": "linkText=Shop",
+      "targets": [
+        ["linkText=Shop", "linkText"],
+        ["css=.cdk-focused", "css:finder"],
+        ["xpath=//a[contains(@href, '/en/shop')]", "xpath:href"],
+        ["xpath=//li[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Shop')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "3aa35e6c-b930-4b9a-b716-a8ad3bc09da8",
+      "comment": "Clicar em Pricing",
+      "command": "click",
+      "target": "linkText=Pricing",
+      "targets": [
+        ["linkText=Pricing", "linkText"],
+        ["css=.cdk-focused", "css:finder"],
+        ["xpath=//a[contains(@href, '/en/pricing/gruppo')]", "xpath:href"],
+        ["xpath=//li[3]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Pricing')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "f9fcd51e-6943-4066-bb2c-692ef8c37460",
+      "comment": "Fechar janela battleship",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "b58d9941-8fb2-4120-85f0-989cdef36100",
+    "name": "UserStoryTest4",
+    "commands": [{
+      "id": "56b788e5-d1f8-4045-ab2b-b16a2f21808a",
+      "comment": "Aceder à página inicial do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "bba4e56b-1670-4b12-9938-9f1fb9269e04",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1440x900",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "676f6c4f-5f01-4c37-ad0d-b187fad77905",
+      "comment": "Cliquei no botão API",
+      "command": "click",
+      "target": "linkText=API",
+      "targets": [
+        ["linkText=API", "linkText"],
+        ["css=.nav:nth-child(4) a", "css:finder"],
+        ["xpath=//a[contains(text(),'API')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/pricing/games-as-a-service')]", "xpath:href"],
+        ["xpath=//ul[4]/li/a", "xpath:position"],
+        ["xpath=//a[contains(.,'API')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5f202beb-1ad1-4ebe-ae1f-32bed25fdb00",
+      "comment": "Cliquei no botão Changelog",
+      "command": "click",
+      "target": "linkText=Changelog",
+      "targets": [
+        ["linkText=Changelog", "linkText"],
+        ["css=.nav:nth-child(5) > .nav-item:nth-child(2) > a", "css:finder"],
+        ["xpath=//a[contains(text(),'Changelog')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/changelog')]", "xpath:href"],
+        ["xpath=//ul[5]/li/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Changelog')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "639e27ca-c6dd-4853-92a9-f930d1c2a02c",
+      "comment": "Cliquei no Developers",
+      "command": "click",
+      "target": "linkText=Developers",
+      "targets": [
+        ["linkText=Developers", "linkText"],
+        ["css=.hide-if-collapsed > .nav-item:nth-child(3) > a", "css:finder"],
+        ["xpath=//a[contains(text(),'Developers')]", "xpath:link"],
+        ["xpath=//a[contains(@href, 'https://developers.papergames.io')]", "xpath:href"],
+        ["xpath=//ul[5]/li[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Developers')]", "xpath:innerText"]
+      ],
+      "value": "",
+      "opensWindow": true,
+      "windowHandleName": "win676",
+      "windowTimeout": 2000
+    }, {
+      "id": "a6545b3a-7b53-493c-b62d-349b8f52f4a1",
+      "comment": "Guardar ponteiro para janela battleship",
+      "command": "storeWindowHandle",
+      "target": "root",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9e4d2b4f-3edc-4843-994a-aa569fcbf45a",
+      "comment": "Mudar para janela Developers",
+      "command": "selectWindow",
+      "target": "handle=${win676}",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "783f0a15-3814-44c1-8f92-5a17ea50975b",
+      "comment": "Fechar janela Developers",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9e1123f9-a0cb-4ee7-b78a-eb334be3253d",
+      "comment": "Mudar para janela battleship",
+      "command": "selectWindow",
+      "target": "handle=${root}",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fa33f38d-e098-4a2f-a0dd-c3bcf9c00ad7",
+      "comment": "Fechar janela battleship",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "2840c778-9125-4b39-8818-3af4d0eca88e",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://papergames.io/", "https://papergames.io/en/battleship"],
+  "plugins": []
+}
