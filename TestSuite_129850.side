@@ -1,0 +1,754 @@
+{
+  "id": "4b7b2f72-727b-406d-93d4-dca4879a2fee",
+  "version": "2.0",
+  "name": "TestSuite_129850",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "e48697fc-ea8f-4248-8039-359121704f70",
+      "name": "UserStoryTest5",
+      "commands": [
+        {
+          "id": "1d02a035-d645-4f22-adc0-1f4242a09584",
+          "comment": "Abrir a página inicial do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "45af4fb7-7d13-4874-a90c-420b0b37a184",
+          "comment": "Definir o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1002x696",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5ba5453d-dbbf-4194-b164-71c42cf90009",
+          "comment": "Esperar que apareça o aviso de cookies",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2634090e-4e0f-4a13-bd65-1696b1da3ff8",
+          "comment": "Contar se o aviso de cookies está visível",
+          "command": "storeXpathCount",
+          "target": "xpath=//*[contains(@class,'fc-cta-consent')]",
+          "targets": [],
+          "value": "cookieCount"
+        },
+        {
+          "id": "3d254565-26f7-499b-b8a8-197a609cad9e",
+          "comment": "Se o aviso de cookies aparecer",
+          "command": "if",
+          "target": "${cookieCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "60983c87-4b36-49e9-bc2d-3084f99a1629",
+          "comment": "Aceitar os cookies",
+          "command": "click",
+          "target": "css=.fc-cta-consent > .fc-button-label",
+          "targets": [
+            [
+              "css=.fc-cta-consent > .fc-button-label",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "487470f1-eacc-4408-9cf4-c8eed4334cf5",
+          "comment": "Fim do aviso de cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "82e28cfc-af2f-4293-8a16-9a404e2163d5",
+          "comment": "Começar um jogo contra o robot",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "bbb8ec58-1109-4e2e-9386-70ec5cc22af1",
+          "comment": "Esperar pelo pedido de nickname",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9fbb747-387d-4e39-85f5-04dfb25a13e0",
+          "comment": "Contar se o jogo pede um nickname",
+          "command": "storeXpathCount",
+          "target": "xpath=//input[contains(@class,'input-xl')]",
+          "targets": [],
+          "value": "nickCount"
+        },
+        {
+          "id": "c0bdbaca-3241-4d40-a878-8da00b72789d",
+          "comment": "Se o jogo pedir o nickname",
+          "command": "if",
+          "target": "${nickCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5659a037-0294-42b4-8a5c-7c86470c0bc2",
+          "comment": "Escrever o nickname",
+          "command": "type",
+          "target": "css=.input-xl",
+          "targets": [
+            [
+              "css=.input-xl",
+              "css:finder"
+            ]
+          ],
+          "value": "Frog"
+        },
+        {
+          "id": "db4fbf95-cd32-4302-a1c2-34b55b7d4eea",
+          "comment": "Confirmar o nickname",
+          "command": "click",
+          "target": "css=.p-3 > .btn",
+          "targets": [
+            [
+              "css=.p-3 > .btn",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ca341e94-e713-45f9-ab7d-a754660c334d",
+          "comment": "Fim do pedido de nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1f53dd79-db77-416f-b9b2-daa9952dfafb",
+          "comment": "Esperar que a barra de armas fique visível",
+          "command": "waitForElementVisible",
+          "target": "css=.weapon-button",
+          "targets": [
+            [
+              "css=.weapon-button",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "8c9e3cac-278a-4457-b604-70587359ebb6",
+          "comment": "Verificar que o Big Missile está disponível (confirmar a posição com o Inspect Element)",
+          "command": "assertElementPresent",
+          "target": "css=.weapon-button:nth-child(3)",
+          "targets": [
+            [
+              "css=.weapon-button:nth-child(3)",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b72433f2-4b10-4bb5-bd3b-4c522733951a",
+          "comment": "Selecionar o Big Missile",
+          "command": "click",
+          "target": "css=.weapon-button:nth-child(3) > img",
+          "targets": [
+            [
+              "css=.weapon-button:nth-child(3) > img",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "bd4c63d1-b0f1-40e8-beed-3319d18284bd",
+          "comment": "Verificar que o Big Missile ficou selecionado",
+          "command": "assertElementPresent",
+          "target": "css=.is-selected",
+          "targets": [
+            [
+              "css=.is-selected",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "5e5d609f-ff33-4b9e-bdfa-ae8b5927b25d",
+          "comment": "Disparar o Big Missile sobre uma casa do tabuleiro",
+          "command": "click",
+          "target": "css=.cell-4-4 > .hover",
+          "targets": [
+            [
+              "css=.cell-4-4 > .hover",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f5f92562-3753-4cd9-8add-fc3b5ed7dbdc",
+          "comment": "Fechar o navegador",
+          "command": "close",
+          "target": "",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "c98ded88-4c7f-4a0e-baa6-2ab58dc3d6cc",
+      "name": "UserStoryTest6",
+      "commands": [
+        {
+          "id": "0c9f0b96-ccaa-4147-b1a9-e8c4853522d7",
+          "comment": "Abrir a página inicial do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92cdcdb0-3b38-43ab-98cb-63c1499feb97",
+          "comment": "Definir o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1002x696",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5139b6c1-4e16-478c-bf60-210f43d1bcd2",
+          "comment": "Esperar que apareça o aviso de cookies",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "599a5bd9-b110-47ad-8866-486d40e9ed61",
+          "comment": "Contar se o aviso de cookies está visível",
+          "command": "storeXpathCount",
+          "target": "xpath=//*[contains(@class,'fc-cta-consent')]",
+          "targets": [],
+          "value": "cookieCount"
+        },
+        {
+          "id": "41c9106b-7ef5-42fe-82d1-874c07de8f8d",
+          "comment": "Se o aviso de cookies aparecer",
+          "command": "if",
+          "target": "${cookieCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "44345441-1b1c-4d43-b33a-29808fd2e0df",
+          "comment": "Aceitar os cookies",
+          "command": "click",
+          "target": "css=.fc-cta-consent > .fc-button-label",
+          "targets": [
+            [
+              "css=.fc-cta-consent > .fc-button-label",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b6a5416d-0e4c-4e48-a6d7-c00ee6b57ac3",
+          "comment": "Fim do aviso de cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "08206b6c-7563-469c-a206-2cf7b8ebc140",
+          "comment": "Começar um jogo contra o robot",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "41ffdf86-7ead-4c30-a6b7-ceba0c954430",
+          "comment": "Esperar pelo pedido de nickname",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19bb2d9f-19b9-47f4-964b-f307cd0328d4",
+          "comment": "Contar se o jogo pede um nickname",
+          "command": "storeXpathCount",
+          "target": "xpath=//input[contains(@class,'input-xl')]",
+          "targets": [],
+          "value": "nickCount"
+        },
+        {
+          "id": "676bb7ae-8d20-4348-abcd-e6057797fe3b",
+          "comment": "Se o jogo pedir o nickname",
+          "command": "if",
+          "target": "${nickCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8b8102aa-b828-49e0-8c54-b79a883dbae5",
+          "comment": "Escrever o nickname",
+          "command": "type",
+          "target": "css=.input-xl",
+          "targets": [
+            [
+              "css=.input-xl",
+              "css:finder"
+            ]
+          ],
+          "value": "Frog"
+        },
+        {
+          "id": "2dcbe824-1d16-4d05-8ed9-840e823c37fa",
+          "comment": "Confirmar o nickname",
+          "command": "click",
+          "target": "css=.p-3 > .btn",
+          "targets": [
+            [
+              "css=.p-3 > .btn",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3fd73d02-4b34-46cc-8253-d852fd55670a",
+          "comment": "Fim do pedido de nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "decba47e-0b9c-4106-bf39-611c2a327fb0",
+          "comment": "Esperar que a barra de armas fique visível",
+          "command": "waitForElementVisible",
+          "target": "css=.weapon-button",
+          "targets": [
+            [
+              "css=.weapon-button",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "b8980773-c3d3-479d-9fb7-7f8b05fe7354",
+          "comment": "Clicar em abandonar a partida (confirmar o botão com o Inspect Element)",
+          "command": "click",
+          "target": "css=.btn",
+          "targets": [
+            [
+              "css=.btn",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3e2d69ef-dfba-488d-ae5b-a9fe404f73d1",
+          "comment": "Esperar pela confirmação do abandono",
+          "command": "waitForElementVisible",
+          "target": "css=.btn-danger",
+          "targets": [
+            [
+              "css=.btn-danger",
+              "css:finder"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "6d4a2282-4103-4861-940e-ea6a613abac9",
+          "comment": "Verificar que a confirmação do abandono aparece",
+          "command": "assertElementPresent",
+          "target": "css=.btn-danger",
+          "targets": [
+            [
+              "css=.btn-danger",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8cc0de5b-bd15-4a6e-87d8-9e5738fb2a6d",
+          "comment": "Confirmar o abandono da partida",
+          "command": "click",
+          "target": "css=.btn-danger",
+          "targets": [
+            [
+              "css=.btn-danger",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "340ab9e8-4bd6-4b89-9fa5-c8ca4ae98865",
+          "comment": "Esperar pelo ecrã inicial",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "0feaf285-8f31-4857-a821-fe09e153d236",
+          "comment": "Verificar que o jogo voltou ao ecrã inicial",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Play vs robot']]",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "26a93059-439c-47b6-a08c-32555e029a3d",
+          "comment": "Fechar o navegador",
+          "command": "close",
+          "target": "",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "373ef5bd-cd08-456f-9126-1506065d90a9",
+      "name": "UserStoryTest7",
+      "commands": [
+        {
+          "id": "cbcedc6a-8fd3-4c29-acb3-151db7c44781",
+          "comment": "Abrir a página inicial do jogo",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "409bbc75-c9f7-4ac3-b9a3-96e3ad42d5b1",
+          "comment": "Definir o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d7e21f72-0c25-4f05-b289-4348f15235c3",
+          "comment": "Esperar que o título da página fique visível",
+          "command": "waitForElementVisible",
+          "target": "css=h1",
+          "targets": [
+            [
+              "css=h1",
+              "css:finder"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "23d460b7-337a-4a58-bc11-521d37a1c084",
+          "comment": "Verificar o título da página",
+          "command": "assertText",
+          "target": "css=h1",
+          "targets": [
+            [
+              "css=h1",
+              "css:finder"
+            ]
+          ],
+          "value": "Battleship Online"
+        },
+        {
+          "id": "7466494d-d510-4ee5-8ae7-83ed87efd3c1",
+          "comment": "Ir até à secção das regras",
+          "command": "runScript",
+          "target": "document.evaluate(\"//h2[normalize-space()='Rules of Battleship game online']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.scrollIntoView({block: 'center'})",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "26f15a3b-7cbd-45a9-ba4d-9bef81d9090d",
+          "comment": "Esperar que o título das regras fique visível",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h2[normalize-space()='Rules of Battleship game online']",
+          "targets": [
+            [
+              "xpath=//h2[normalize-space()='Rules of Battleship game online']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "e8a2c337-ab04-4b7a-890b-76d06e01e577",
+          "comment": "Verificar o título das regras",
+          "command": "assertText",
+          "target": "xpath=//h2[normalize-space()='Rules of Battleship game online']",
+          "targets": [
+            [
+              "xpath=//h2[normalize-space()='Rules of Battleship game online']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": "Rules of Battleship game online"
+        },
+        {
+          "id": "87c90760-e053-4736-b3ef-ef50dba5b379",
+          "comment": "Verificar a subsecção dos presentes",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='Gifts']",
+          "targets": [
+            [
+              "xpath=//h3[normalize-space()='Gifts']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "10871829-d0f1-4537-b996-294b8dfad2d7",
+          "comment": "Verificar a subsecção das armas",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='Weapons']",
+          "targets": [
+            [
+              "xpath=//h3[normalize-space()='Weapons']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b84beb8a-1bd9-41c6-8cae-3d5caa072f1d",
+          "comment": "Ir até à secção das estratégias",
+          "command": "runScript",
+          "target": "document.evaluate(\"//h2[normalize-space()='Battleships strategy: tactics to win']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.scrollIntoView({block: 'center'})",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4d96bb27-4c7c-45c0-9b5d-a87722414915",
+          "comment": "Esperar que o título das estratégias fique visível",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h2[normalize-space()='Battleships strategy: tactics to win']",
+          "targets": [
+            [
+              "xpath=//h2[normalize-space()='Battleships strategy: tactics to win']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "6fbb4b3d-2bae-4613-b377-f2183d256f64",
+          "comment": "Verificar o título das estratégias",
+          "command": "assertText",
+          "target": "xpath=//h2[normalize-space()='Battleships strategy: tactics to win']",
+          "targets": [
+            [
+              "xpath=//h2[normalize-space()='Battleships strategy: tactics to win']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": "Battleships strategy: tactics to win"
+        },
+        {
+          "id": "5ff27955-4ddf-45ac-b95e-9ba28c7d8d69",
+          "comment": "Verificar a subsecção de como acertar nos navios",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='Targeting effectively']",
+          "targets": [
+            [
+              "xpath=//h3[normalize-space()='Targeting effectively']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2ecd1866-3121-4f49-91cd-a6f2651a4c15",
+          "comment": "Fechar o navegador",
+          "command": "close",
+          "target": "",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "528551b3-2dc3-4f23-a472-4e227b00c06f",
+      "name": "UserStoryTest8",
+      "commands": [
+        {
+          "id": "3c44af56-e3fe-4720-b40b-6de3b4a85739",
+          "comment": "Abrir a página inicial do jogo",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fac31f16-b3d1-4f0e-9073-03ba55076dc4",
+          "comment": "Definir o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "98e50355-0389-494b-8025-b75d87e134b4",
+          "comment": "Ir até à secção das perguntas frequentes",
+          "command": "runScript",
+          "target": "document.evaluate(\"//h2[normalize-space()='Frequently asked questions']\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.scrollIntoView({block: 'center'})",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e07a0079-ea6d-47c2-9c24-1ae6a2a37cf6",
+          "comment": "Esperar que o título da FAQ fique visível",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h2[normalize-space()='Frequently asked questions']",
+          "targets": [
+            [
+              "xpath=//h2[normalize-space()='Frequently asked questions']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "6caa7cef-8018-49f0-8955-e7a81d43481c",
+          "comment": "Verificar o título da FAQ",
+          "command": "assertText",
+          "target": "xpath=//h2[normalize-space()='Frequently asked questions']",
+          "targets": [
+            [
+              "xpath=//h2[normalize-space()='Frequently asked questions']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": "Frequently asked questions"
+        },
+        {
+          "id": "dc73421a-599c-401b-bac6-b115556ed1b1",
+          "comment": "Verificar a primeira pergunta",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='How do you win at Battleship?']",
+          "targets": [
+            [
+              "xpath=//h3[normalize-space()='How do you win at Battleship?']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "aa4751ad-86ac-4c9b-ba5f-64d1c9bbcf4a",
+          "comment": "Verificar a resposta da primeira pergunta",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='How do you win at Battleship?']/following-sibling::p[1]",
+          "targets": [
+            [
+              "xpath=//h3[normalize-space()='How do you win at Battleship?']/following-sibling::p[1]",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "fd72e0c7-76fd-4c12-bead-18fd9837119a",
+          "comment": "Verificar a última pergunta",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='Is Battleship free on papergames.io?']",
+          "targets": [
+            [
+              "xpath=//h3[normalize-space()='Is Battleship free on papergames.io?']",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "126fcbbb-78d6-429f-8fde-a4eea818848b",
+          "comment": "Verificar a resposta da última pergunta",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='Is Battleship free on papergames.io?']/following-sibling::p[1]",
+          "targets": [
+            [
+              "xpath=//h3[normalize-space()='Is Battleship free on papergames.io?']/following-sibling::p[1]",
+              "xpath:txtContent"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "5e082144-f561-4451-9575-fec8339e247c",
+          "comment": "Fechar o navegador",
+          "command": "close",
+          "target": "",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "5414f3da-a853-465b-bf84-9c2b13e95a16",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "e48697fc-ea8f-4248-8039-359121704f70",
+        "c98ded88-4c7f-4a0e-baa6-2ab58dc3d6cc",
+        "373ef5bd-cd08-456f-9126-1506065d90a9",
+        "528551b3-2dc3-4f23-a472-4e227b00c06f"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}
