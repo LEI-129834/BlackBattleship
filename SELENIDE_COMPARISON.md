@@ -313,10 +313,10 @@ src/test/java/iscteiul/ista/blackbattleship/
 ├── MainPage.java                    (Existente)
 ├── MainPageTest.java                (Existente)
 │
-├── UserStory1.java                  (POM - Selenium)
+├── selenium129843.UserStory1.java                  (POM - Selenium)
 ├── UserStoryTest1.java              (Test - Selenium)
 │
-├── UserStory2.java                  (POM)
+├── selenium129843.UserStory2.java                  (POM)
 ├── UserStory2Test.java              (Test)
 │
 └── SelenideUserStoryTest1.java       ✨ NOVO (Test - Selenide)
@@ -402,7 +402,7 @@ public void testCompleteUserStoryWorkflowSelenide() {
 
 ✅ **Benefícios:**
 - 33% menos linhas
-- Sem UserStory1 (encapsulamento direto)
+- Sem selenium129843.UserStory1 (encapsulamento direto)
 - Sem sleepThread() (esperas automáticas)
 - Sem waitForElementPresence() (shouldBe automático)
 - Mais legível
