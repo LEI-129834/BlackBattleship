@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship;
+package selenium129834;
 
 import org.junit.jupiter.api.*;
 
