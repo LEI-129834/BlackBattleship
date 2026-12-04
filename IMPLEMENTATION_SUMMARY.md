@@ -2,7 +2,7 @@
 
 ## 📋 Resumo da Implementação
 
-Foi implementado o padrão **Page Object Model (POM)** para o cenário de teste **UserStoryTest1** contido no ficheiro `IstarIscte.side`.
+Foi implementado o padrão **Page Object Model (POM)** para o cenário de teste **UserStoryTest1** contido no ficheiro `TestSuite_129843.side`.
 
 ---
 
@@ -24,7 +24,7 @@ Foi implementado o padrão **Page Object Model (POM)** para o cenário de teste 
 
 ```
 src/test/java/iscteiul/ista/blackbattleship/
-├── UserStory1.java              ← Page Object Class
+├── selenium129843.UserStory1.java              ← Page Object Class
 └── UserStoryTest1.java          ← Page Test Class
 ```
 
@@ -44,7 +44,7 @@ src/test/java/iscteiul/ista/blackbattleship/
                  │ de alto nível
                  │
 ┌────────────────▼────────────────────┐
-│   UserStory1 (Page Object)          │
+│   selenium129843.UserStory1 (Page Object)          │
 │  - @FindBy annotations              │
 │  - navigateToPeople()               │
 │  - selectJoseReis()                 │
@@ -63,7 +63,7 @@ src/test/java/iscteiul/ista/blackbattleship/
 
 ---
 
-## 📝 Classe 1: UserStory1.java (Page Object Class)
+## 📝 Classe 1: selenium129843.UserStory1.java (Page Object Class)
 
 ### Localização
 `C:\Java\Idea-workspace\BlackBattleship\src\test\java\iscteiul\ista\blackbattleship\UserStory1.java`
@@ -258,9 +258,9 @@ BlackBattleship/
 ├── src/test/java/iscteiul/ista/blackbattleship/
 │   ├── MainPage.java                  (Existente - JetBrains)
 │   ├── MainPageTest.java              (Existente - JetBrains)
-│   ├── UserStory1.java                (✨ NOVO - POM Class)
+│   ├── selenium129843.UserStory1.java                (✨ NOVO - POM Class)
 │   ├── UserStory1Test.java            (✨ NOVO - Test Class)
-│   ├── UserStory2.java                (✨ NOVO - POM Class)
+│   ├── selenium129843.UserStory2.java                (✨ NOVO - POM Class)
 │   └── UserStory2Test.java            (✨ NOVO - Test Class)
 ├── IstarIscte.side                    (Teste Selenium IDE)
 ├── pom.xml                            (Dependências Maven)
@@ -281,7 +281,7 @@ O **Page Object Model** é um padrão de design para automação de testes que:
 
 ### Estrutura POM
 ```
-TestClass                  UserStory1                   WebPage
+TestClass                  selenium129843.UserStory1                   WebPage
 ├── @Test methods          ├── @FindBy                  ├── HTML Elements
 ├── Assertions             ├── Page methods             └── ...
 └── Page Object ref        └── Utility methods
