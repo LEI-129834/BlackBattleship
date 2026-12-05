@@ -1,7 +1,9 @@
 package selenium129834;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,14 +23,17 @@ public class UserStory9 {
 
     private static final String BASE_URL = "https://papergames.io/en/battleship";
     private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(15);
-    private static final Duration COOKIE_TIMEOUT = Duration.ofSeconds(3);
-    private static final long USER_PACE_MS = 1200L;
+    private static final Duration COOKIE_TIMEOUT = Duration.ofSeconds(5);
+    private static final Duration FLOW_RETRY_TIMEOUT = Duration.ofSeconds(4);
+    private static final long USER_PACE_MS = 1000L;
 
     private final WebDriver driver;
     private final WebDriverWait wait;
 
     private final By playVsRobotButton = By.xpath("//app-juicy-button[2]/button");
-    private final By modalOrGameContainer = By.cssSelector("mat-dialog-container, app-game, app-room, app-battleship-game");
+    private final By modalOrGameContainer = By.cssSelector(
+            "mat-dialog-container, [role='dialog'], app-game, app-room, app-battleship-game");
+    private final By cookieOverlay = By.cssSelector(".fc-dialog-overlay, .fc-consent-root");
 
     private final List<By> cookieConsentLocators = List.of(
             By.cssSelector("button.fc-cta-consent"),
@@ -57,8 +62,9 @@ public class UserStory9 {
      */
     public void openMainPage() {
         driver.get(BASE_URL);
+        waitForDocumentReady();
         dismissCookieBannerIfPresent();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(playVsRobotButton));
+        waitForVisibleClickable(playVsRobotButton);
         pause(USER_PACE_MS);
     }
 
@@ -68,36 +74,25 @@ public class UserStory9 {
      * a execução prossegue normalmente sem lançar exceções.
      */
     public void dismissCookieBannerIfPresent() {
-        WebDriverWait shortWait = new WebDriverWait(driver, COOKIE_TIMEOUT);
-        try {
-            WebElement consentButton = shortWait.until(d -> {
-                for (By locator : cookieConsentLocators) {
-                    for (WebElement element : d.findElements(locator)) {
-                        if (element.isDisplayed() && element.isEnabled()) {
-                            return element;
-                        }
-                    }
-                }
-                return null;
-            });
-            if (consentButton != null) {
-                consentButton.click();
-                pause(500L);
-            }
-        } catch (Exception ignored) {
-            // Nenhum banner de cookies/consentimento visível; prossegue normalmente.
-        }
+        dismissCookieBanner(COOKIE_TIMEOUT);
     }
 
     /**
      * Clica no botão "Play vs Robot" na página principal.
      * <p>
      * Passo registado no ficheiro {@code .side}: "Carreguei em Play vs Robot".
+     * Caso um overlay tardio ou a hidratação inicial da página absorva o primeiro clique,
+     * tenta novamente de forma segura.
      */
     public void clickPlayVsRobot() {
-        WebElement button = wait.until(ExpectedConditions.elementToBeClickable(playVsRobotButton));
-        scrollIntoView(button);
-        button.click();
+        dismissOverlaysIfPresent();
+        safeClick(playVsRobotButton);
+        if (!waitForPlayVsRobotFlow(FLOW_RETRY_TIMEOUT)) {
+            dismissOverlaysIfPresent();
+            if (isElementVisibleNow(playVsRobotButton)) {
+                safeClick(playVsRobotButton);
+            }
+        }
         pause(USER_PACE_MS);
     }
 
@@ -108,8 +103,8 @@ public class UserStory9 {
      */
     public boolean isPlayVsRobotButtonVisible() {
         try {
-            return wait.until(ExpectedConditions.visibilityOfElementLocated(playVsRobotButton)).isDisplayed();
-        } catch (TimeoutException e) {
+            return waitForVisibleClickable(playVsRobotButton).isDisplayed();
+        } catch (TimeoutException | StaleElementReferenceException e) {
             return false;
         }
     }
@@ -122,18 +117,7 @@ public class UserStory9 {
      * @return {@code true} se o URL mudou relativamente à página inicial ou se surgiu um modal/conteúdo de jogo
      */
     public boolean hasInitiatedPlayVsRobotFlow() {
-        try {
-            return wait.until(d -> {
-                String currentUrl = d.getCurrentUrl();
-                if (currentUrl != null && !currentUrl.equals(BASE_URL) && !currentUrl.equals(BASE_URL + "/")) {
-                    return true;
-                }
-                List<WebElement> elements = d.findElements(modalOrGameContainer);
-                return elements.stream().anyMatch(WebElement::isDisplayed);
-            });
-        } catch (TimeoutException e) {
-            return false;
-        }
+        return waitForPlayVsRobotFlow(DEFAULT_TIMEOUT);
     }
 
     /**
@@ -154,13 +138,152 @@ public class UserStory9 {
         return driver.getTitle();
     }
 
+    private boolean waitForPlayVsRobotFlow(Duration timeout) {
+        try {
+            return new WebDriverWait(driver, timeout)
+                    .ignoring(StaleElementReferenceException.class)
+                    .until(d -> {
+                        String currentUrl = d.getCurrentUrl();
+                        if (currentUrl != null
+                                && !currentUrl.equals(BASE_URL)
+                                && !currentUrl.equals(BASE_URL + "/")
+                                && !currentUrl.contains("#google_vignette")) {
+                            return true;
+                        }
+                        for (WebElement element : d.findElements(modalOrGameContainer)) {
+                            try {
+                                if (element.isDisplayed()) {
+                                    return true;
+                                }
+                            } catch (StaleElementReferenceException ignored) {
+                                // Elemento atualizado durante a transição Angular.
+                            }
+                        }
+                        return false;
+                    });
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    private void waitForDocumentReady() {
+        try {
+            wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
+        } catch (Exception ignored) {
+            // Prossegue com as esperas explícitas de elementos.
+        }
+    }
+
+    private void dismissCookieBanner(Duration timeout) {
+        WebDriverWait shortWait = new WebDriverWait(driver, timeout);
+        try {
+            WebElement consentButton = shortWait.ignoring(StaleElementReferenceException.class).until(d -> {
+                for (By locator : cookieConsentLocators) {
+                    for (WebElement element : d.findElements(locator)) {
+                        try {
+                            if (element.isDisplayed() && element.isEnabled()) {
+                                return element;
+                            }
+                        } catch (StaleElementReferenceException ignored) {
+                            // Continua à procura.
+                        }
+                    }
+                }
+                return null;
+            });
+            if (consentButton != null) {
+                try {
+                    consentButton.click();
+                } catch (ElementClickInterceptedException | StaleElementReferenceException e) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", consentButton);
+                }
+                waitOverlayDisappear();
+            }
+        } catch (Exception ignored) {
+            // Nenhum banner de cookies/consentimento visível; prossegue normalmente.
+        }
+    }
+
+    private void dismissOverlaysIfPresent() {
+        dismissCookieBanner(Duration.ofMillis(400));
+        waitOverlayDisappear();
+    }
+
+    private void waitOverlayDisappear() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(3))
+                    .ignoring(StaleElementReferenceException.class)
+                    .until(ExpectedConditions.invisibilityOfElementLocated(cookieOverlay));
+        } catch (Exception ignored) {
+            // Sem overlay ativo ou já removido.
+        }
+    }
+
+    private WebElement waitForVisibleClickable(By locator) {
+        return wait.ignoring(StaleElementReferenceException.class).until(d -> {
+            for (WebElement element : d.findElements(locator)) {
+                try {
+                    if (element.isDisplayed() && element.isEnabled()) {
+                        return element;
+                    }
+                } catch (StaleElementReferenceException ignored) {
+                    // Continua a aguardar elemento estável.
+                }
+            }
+            return null;
+        });
+    }
+
+    private boolean isElementVisibleNow(By locator) {
+        for (WebElement element : driver.findElements(locator)) {
+            try {
+                if (element.isDisplayed()) {
+                    return true;
+                }
+            } catch (StaleElementReferenceException ignored) {
+                // Ignora elemento obsoleto.
+            }
+        }
+        return false;
+    }
+
+    private void safeClick(By locator) {
+        RuntimeException lastException = null;
+        for (int attempt = 1; attempt <= 4; attempt++) {
+            try {
+                WebElement element = waitForVisibleClickable(locator);
+                scrollIntoView(element);
+                pause(200L);
+                element.click();
+                return;
+            } catch (ElementClickInterceptedException e) {
+                lastException = e;
+                dismissOverlaysIfPresent();
+                if (attempt == 4) {
+                    WebElement element = waitForVisibleClickable(locator);
+                    scrollIntoView(element);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+                    return;
+                }
+                pause(350L);
+            } catch (StaleElementReferenceException e) {
+                lastException = e;
+                pause(250L);
+            }
+        }
+        if (lastException != null) {
+            throw lastException;
+        }
+    }
+
     /**
      * Garante que o elemento alvo está visível na viewport antes de interagir.
      *
      * @param element elemento Web a posicionar na área visível
      */
     private void scrollIntoView(WebElement element) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
     }
 
     /**
@@ -176,3 +299,4 @@ public class UserStory9 {
         }
     }
 }
+
