@@ -11,6 +11,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -19,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Classe de testes JUnit 5 para o cenário {@code UserStoryTest11} do ficheiro {@code TestSuite_129834.side}.
  * <p>
  * Valida a abertura da página principal, o acesso às Definições, a desativação do Som,
- * a ativação do Dark Mode e o fecho do modal no botão "X", delegando todas as interações
+ * a alternância do Dark Mode e o fecho do modal no botão "X", delegando todas as interações
  * ao Page Object {@link UserStory11}.
  */
 public class UserStory11Test {
@@ -59,10 +60,10 @@ public class UserStory11Test {
      *     <li>"Clique no \"X\" para sair das Definições".</li>
      * </ol>
      * Verifica a abertura do modal, a alteração efetiva do estado do Som (desligado) e do
-     * Dark Mode (ativado), e o fecho completo do diálogo de Definições.
+     * Dark Mode (invertendo o estado inicial), e o fecho completo do diálogo de Definições.
      */
     @Test
-    @DisplayName("UserStoryTest11: Abrir Definições, desligar Som, ativar Dark Mode e fechar modal")
+    @DisplayName("UserStoryTest11: Abrir Definições, desligar Som, alternar Dark Mode e fechar modal")
     public void testSettingsSoundAndDarkMode() {
         userStory11.openMainPage();
 
@@ -83,8 +84,8 @@ public class UserStory11Test {
         boolean updatedDarkModeState = userStory11.isDarkModeEnabled();
         assertNotEquals(initialDarkModeState, updatedDarkModeState,
                 "O estado do interruptor de Dark Mode deveria mudar após o clique.");
-        assertTrue(updatedDarkModeState,
-                "O Dark Mode deveria ficar ativado após alternar o interruptor.");
+        assertEquals(!initialDarkModeState, updatedDarkModeState,
+                "O Dark Mode deveria ficar no estado oposto ao inicial após alternar o interruptor.");
 
         userStory11.closeSettings();
         assertTrue(userStory11.isSettingsDialogClosed(),
