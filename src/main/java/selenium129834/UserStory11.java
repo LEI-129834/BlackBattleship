@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship;
+package selenium129834;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
