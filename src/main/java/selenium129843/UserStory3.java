@@ -21,6 +21,11 @@ public class UserStory3 {
     /** URL base da aplicação web de Batalha Naval. */
     private static final String PAGE_URL = "https://papergames.io/en/battleship";
 
+    /** Localizador do botão de aceitação de cookies do papergames.io. */
+    private final By acceptCookiesButton = By.xpath(
+            "//button[contains(@class,'fc-cta-consent') or contains(.,'Consent') or contains(.,'Accept') or contains(.,'Agree')]"
+    );
+
     /** Localizador CSS da opção de jogo que abre o diálogo de registo de convidado. */
     private final By gameOptionButton = By.cssSelector(".w-100:nth-child(1) .flex-grow-1");
 
@@ -31,7 +36,7 @@ public class UserStory3 {
     private final By confirmNicknameButton = By.cssSelector(".p-3 > .btn");
 
     /**
-     * Construtor da Page Object Class selenium129843.UserStory3.
+     * Construtor da Page Object Class {@link UserStory3}.
      *
      * @param driver Instância ativa do Selenium WebDriver.
      */
@@ -41,10 +46,24 @@ public class UserStory3 {
     }
 
     /**
-     * Abre a página principal do jogo Batalha Naval no navegador.
+     * Abre a página principal do jogo Batalha Naval no navegador e aceita o banner de cookies caso apareça.
      */
     public void openPage() {
         driver.get(PAGE_URL);
+        acceptCookiesIfPresent();
+    }
+
+    /**
+     * Fecha o banner de consentimento de cookies caso esteja visível no ecrã.
+     */
+    public void acceptCookiesIfPresent() {
+        try {
+            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(4));
+            WebElement cookieButton = shortWait.until(ExpectedConditions.elementToBeClickable(acceptCookiesButton));
+            cookieButton.click();
+        } catch (Exception ignored) {
+            // O banner de cookies não surgiu nesta execução; prossegue normalmente
+        }
     }
 
     /**
