@@ -1,4 +1,4 @@
-package selenium129834;
+package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
