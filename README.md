@@ -1,9 +1,9 @@
-| Alunos do Projeto | Número de aluno |
-|:-----------------:|:---------------:|
-|   Rafael Silva    |  129834           |
-|  Martim Correia   | 129843          |
-|  Gonçalo Sobral   | 129850          |
-|   Flávio Santos   | 129830          |
+| Alunos do Projeto | Número de aluno | Username GitHub |
+|:-----------------:|:---------------:|:---------------:|
+| Rafael Silva      | 129834          | `@LEI-129834` |
+| Martim Correia    | 129843          | `@LEI-129843` |
+| Gonçalo Sobral    | 129850          | `@LEI-129850` e `@GSobral99` |
+| Flávio Santos     | 129830          | `@LEI-129830` |
 
 ---
 
