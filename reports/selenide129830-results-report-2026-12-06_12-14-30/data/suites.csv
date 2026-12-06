@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","4301","testUserStory15()","","2026-12-06","passed","2026-12-06","","selenide129830.tests.UserStory15Test","selenide129830.tests.UserStory15Test","testUserStory15"
+"","6380","testUserStory16()","","2026-12-06","passed","2026-12-06","","selenide129830.tests.UserStory16Test","selenide129830.tests.UserStory16Test","testUserStory16"
+"","5736","testUserStory13()","","2026-12-06","passed","2026-12-06","","selenide129830.tests.UserStory13Test","selenide129830.tests.UserStory13Test","testUserStory13"
+"","6845","testUserStory14()","","2026-12-06","passed","2026-12-06","","selenide129830.tests.UserStory14Test","selenide129830.tests.UserStory14Test","testUserStory14"

@@ -21,6 +21,15 @@
     </properties>
 
     <dependencies>
+        <junit.version>5.11.3</junit.version>
+        <aspectj.version>1.9.24</aspectj.version>
+        <allure.version>2.29.0</allure.version>
+        <selenium.version>4.26.0</selenium.version>
+        <selenide.version>7.6.0</selenide.version>
+    </properties>
+
+    <dependencies>
+        <!-- Selenium WebDriver: as Page Object Classes ficam em src/main/java, por isso o scope é o por omissão (compile) -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
@@ -86,6 +95,9 @@
                             <value>${project.build.directory}/allure-results</value>
                         </property>
                     </systemProperties>
+                    <systemPropertyVariables>
+                        <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+                    </systemPropertyVariables>
                 </configuration>
                 <dependencies>
                     <dependency>
