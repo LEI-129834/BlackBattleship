@@ -1,3 +1,9 @@
+## 🎥 Vídeo de Demonstração — Selenide & Allure Report (Parte 2)
+
+🔗 **YouTube:** [Demonstração Testes de Aceitação Selenide & Allure Report — BlackBattleship](https://www.youtube.com/watch?v=MGY5c7oGWDg)
+
+---
+
 | Alunos do Projeto | Número de aluno | Username GitHub |
 |:-----------------:|:---------------:|:---------------:|
 | Rafael Silva      | 129834          | `@LEI-129834` |
